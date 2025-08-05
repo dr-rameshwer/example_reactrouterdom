@@ -1,0 +1,111 @@
+React Jsx Navigation Example
+
+Step 1
+
+Create a new react jsx application using
+
+npm create vite@latest app_name
+
+Step 2: Install react-router-dom
+
+npm install react-router-dom
+
+Step 3: Lets understand the Set Up the Project 
+
+src/
+├── App.jsx
+├── index.jsx
+├── pages/
+│   ├── Home.jsx
+│   ├── About.jsx
+│   └── Contact.jsx
+├── components/
+│   └── Navbar.jsx
+
+
+Step 4: Create Page Components
+src/pages/Home.jsx
+
+import React from 'react';
+
+export default function Home() {
+  return <h1>Home Page</h1>;
+}
+
+src/pages/About.jsx
+import React from 'react';
+
+export default function About() {
+  return <h1>About Page</h1>;
+}
+
+src/pages/Contact.jsx
+import React from 'react';
+
+export default function Contact() {
+  return <h1>Contact Page</h1>;
+}
+
+
+Step 5: Create Navbar Component
+src/components/Navbar.js
+
+import React from 'react';
+import { Link } from 'react-router-dom';
+
+export default function Navbar() {
+  return (
+    <nav style={{ padding: '10px', background: '#eee' }}>
+      <Link to="/" style={{ marginRight: '10px' }}>Home</Link>
+      <Link to="/about" style={{ marginRight: '10px' }}>About</Link>
+      <Link to="/contact">Contact</Link>
+    </nav>
+  );
+}
+
+
+Step 6: Set Up Routes in App.js
+
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import Home from './pages/Home';
+import About from './pages/About';
+import Contact from './pages/Contact';
+
+function App() {
+  return (
+    <Router>
+      <Navbar />
+      <div style={{ padding: '20px' }}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
+      </div>
+    </Router>
+  );
+}
+
+export default App;
+
+
+Step 7: Run the App
+
+
+
+summary
+
+| Import   | Purpose                                                                 |
+| -------- | ----------------------------------------------------------------------- |
+| `Router` | Wraps the app and enables routing using the browser’s URL bar.          |
+| `Route`  | Defines a path and the component that should be rendered for that path. |
+| `Routes` | Wraps multiple `Route`s; required in React Router v6+.                  |
+| `Link`   | Enables client-side navigation between routes without page reload.      |
+
+
+
+
+
+
